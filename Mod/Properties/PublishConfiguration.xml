@@ -1,6 +1,5 @@
 <Publish>
-	<!-- Empty until the first upload; tools/publish.ps1 fills it in. -->
-	<ModId Value="" />
+	<ModId Value="174933" />
 	<DisplayName Value="Biyahe: Jeepneys and Tricycles" />
 	<ShortDescription Value="Manila jeepneys and tricycles as working public transport. Jeepneys run your bus lines, tricycles work as taxis, and you can see the people inside." />
 	<!-- The same text as docs/publish/MOD-PAGE.md. No leading spaces. -->
