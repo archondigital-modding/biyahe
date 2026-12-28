@@ -123,7 +123,7 @@ The mod does not go online, writes no files and uses no outside packages. What i
 
 ## AI disclosure
 
-I'm a developer by profession, and I made Biyahe with the same agentic AI workflow I use in my professional work. The 3D models and assets were generated with AI, using Claude and Meshy. AI also helped with the scripts, code and texts. The creative direction, detailing and reviewing were done by me, through that workflow. The signs, banners and number plates are drawn by the scripts in `AssetKit/`.
+I'm a developer by profession, and I made Biyahe with the same agentic AI workflow I use in my professional work. The 3D models and assets were generated with AI, using Claude and Blender. AI also helped with the scripts, code and texts. The creative direction, detailing and reviewing were done by me, through that workflow. The signs, banners and number plates are drawn by the scripts in `AssetKit/`.
 
 ## Licensing
 
