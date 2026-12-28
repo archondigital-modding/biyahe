@@ -58,6 +58,10 @@ The banners are phrases seen on real jeepneys. Some are also the name of a film,
 	<Screenshot Value="Properties/Screenshots/08.jpg" />
 	<Screenshot Value="Properties/Screenshots/09.jpg" />
 	<Tag Value="Code Mod" />
+	<Tag Value="PublicTransport" />
+	<Tag Value="PublicTransportBus" />
+	<Tag Value="PublicTransportTaxi" />
+	<Tag Value="Vehicle" />
 	<ForumLink Value="" />
 	<ModVersion Value="0.7.2-beta" />
 	<GameVersion Value="1.7.*" />
