@@ -80,7 +80,9 @@ The mod puts its two sign fonts into your city by itself, and they are saved wit
 
 ## Install
 
-For players, one subscribe on Paradox Mods brings everything. The page is being prepared; the link will be here once it is public.
+**Download:** [Biyahe 0.7.2-beta](https://github.com/archondigital-modding/biyahe/releases/tag/v0.7.2-beta). Close the game and unpack the zip into `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods\`, so that you get `Mods\Biyahe\Biyahe.dll`.
+
+On Paradox Mods, one subscribe will bring everything. The page is being prepared; the link will be here once it is public. Use one or the other, not both, or everything loads twice.
 
 ### Build it yourself
 
