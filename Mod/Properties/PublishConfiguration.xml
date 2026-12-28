@@ -63,6 +63,6 @@ The banners are phrases seen on real jeepneys. Some are also the name of a film,
 	<GameVersion Value="1.7.*" />
 	<ChangeLog Value="First public beta." />
 	<ExternalLink Type="github" Url="https://github.com/archondigital-modding/biyahe" />
-	<!-- Private, Unlisted or Public. Private first: only you can see it. -->
-	<AccessLevel Value="Private" />
+	<!-- Private, Unlisted or Public. Public since 28 December 2026. -->
+	<AccessLevel Value="Public" />
 </Publish>
