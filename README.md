@@ -111,7 +111,7 @@ Do not rename the vehicles: Write Everywhere and your saves find them by name.
 
 ## AI disclosure
 
-I'm a developer by profession, and I made Biyahe with the same agentic AI workflow I use in my professional work. AI helped with the scripts, models, code and texts. The creative direction, detailing and reviewing were done by me, through that workflow. No image generator was used: the signs are drawn by the scripts in `AssetKit/`.
+I'm a developer by profession, and I made Biyahe with the same agentic AI workflow I use in my professional work. The 3D models and assets were generated with AI, using Claude and Meshy. AI also helped with the scripts, code and texts. The creative direction, detailing and reviewing were done by me, through that workflow. The signs, banners and number plates are drawn by the scripts in `AssetKit/`.
 
 ## Licensing
 
