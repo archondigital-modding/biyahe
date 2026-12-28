@@ -8,7 +8,7 @@
 
 **Short description:** Manila jeepneys and tricycles as working public transport. Jeepneys run your bus lines, tricycles work as taxis, and you can see the people inside.
 
-**Tags:** Code Mod
+**Tags:** Code Mod, Public Transport, Bus, Taxi, Vehicle
 
 **Dependencies:** none. Write Everywhere is optional, so it is only mentioned in the text: a dependency would be installed for everyone.
 
