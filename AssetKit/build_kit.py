@@ -190,7 +190,7 @@ def jeepney(i, lod):
     m.poly([(x, WY(z) - .006, z) for x, z in gl], "glass", [gu(*p) for p in gl], out=(0, -1, 0)); m.poly([(x, WY(z) + .026, z) for x, z in gl], "glass", [gu(*p) for p in gl], out=(0, 1, 0))
     if md: m.tube([(x, WY(z) - .008, z) for x, z in gl], .017, "dark", t, shut=True)
     pq = lambda xa, xb, za, zb, mt, d: m.poly([(x, WY(z) - d, z) for x, z in ((xa, za), (xb, za), (xb, zb), (xa, zb))], mt, out=(0, -1, 0))
-    pq(-.62, -.20, 1.690, 1.889, f"front{i}", .012)                                    # removable signboard behind the glass
+    pq(-.74, -.32, 1.690, 1.889, f"front{i}", .012)                                    # removable signboard behind the glass, clear of the wiper
     if i == 0 and md: pq(-.95, .30, 1.35, 1.43, "deco", .004)
     if i in (0, 3): pq(-.86, -.08, 1.36, 1.418, f"strip{i}", .008)                    # painted under the windscreen on some
     if hi:

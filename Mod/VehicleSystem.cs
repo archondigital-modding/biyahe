@@ -9,7 +9,6 @@ using Game.SceneFlow;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
-using UnityEngine;
 using UnityEngine.Scripting;
 
 namespace Biyahe
@@ -23,7 +22,7 @@ namespace Biyahe
         private PrefabSystem prefabs;
         private EntityQuery all;
         private int tick, seen = -1;
-        private bool described;
+        private bool described, stopped;
         private readonly HashSet<string> ready = new HashSet<string>(StringComparer.Ordinal), failed = new HashSet<string>(StringComparer.Ordinal);
 
         [Preserve]
@@ -42,6 +41,12 @@ namespace Biyahe
 
         private void Scan()
         {
+            if (stopped) return;
+            try { Look(); } catch (Exception e) { stopped = true; Mod.Log.Error(e, "Biyahe could not make its vehicles"); }
+        }
+
+        private void Look()
+        {
             if (ready.Count + failed.Count == Fleet.All.Length && plated.Count == Fleet.JeepneyPlates + Fleet.TricyclePlates) return;
             int count = all.CalculateEntityCount(); if (count == seen) return; seen = count;
             CarPrefab bus = null, taxi = null; var men = new List<HumanPrefab>(); var meshes = new Dictionary<string, RenderPrefab>(StringComparer.Ordinal);
@@ -59,7 +64,7 @@ namespace Biyahe
                 }
             if (bus == null || taxi == null) return;                                     // the base game's vehicles are not loaded yet
             if (driver == null) driver = Driver(men);
-            if (!described) { described = true; Mod.Log.Info($"Made from '{bus.name}' and '{taxi.name}'"); Describe(bus); Describe(taxi); }
+            if (!described) { described = true; Mod.Log.Info($"Made from '{bus.name}' and '{taxi.name}'"); }
             Plates(meshes);
             foreach (var m in Fleet.All)
             {
@@ -106,6 +111,7 @@ namespace Biyahe
                     // Both beams leave from our lamps; the motorcycle has only one, on the driver's side.
                     e.m_PositionOffset = m.Tricycle ? new float3(-.47f, .88f, .85f) : new float3(math.sign(e.m_PositionOffset.x) * .44f, 1.05f, 3.12f);
                 }
+            if (Mod.Icons != null) car.AddOrGetComponent<UIObject>().m_Icon = Mod.Icons + m.Name + ".png";     // for the vehicle picker
             if (!prefabs.AddPrefab(car)) throw new InvalidOperationException("the game refused the prefab");
             Name(m);
         }
@@ -135,7 +141,6 @@ namespace Biyahe
                         var one = PrefabBase.Create<StaticObjectPrefab>(name + "Part"); one.m_Meshes = new[] { new ObjectMeshInfo { m_Mesh = mesh, m_Position = default, m_Rotation = quaternion.identity } };
                         var pick = one.AddComponent<SpawnableObject>(); pick.m_Placeholders = new ObjectPrefab[] { plateSet[k] }; pick.m_Probability = 100;
                         if (!prefabs.AddPrefab(one)) throw new InvalidOperationException("the game refused the plate");
-                        if (plated.Count == before + 1) Mod.Log.Info($"{name}: {mesh.bounds.min} to {mesh.bounds.max}");
                     }
                     catch (Exception e) { Mod.Log.Error(e, name + " could not be made"); }
                 }
@@ -150,7 +155,7 @@ namespace Biyahe
         /// </summary>
         private StaticObjectPrefab Driver(List<HumanPrefab> people)
         {
-            people.Sort((a, b) => string.CompareOrdinal(a.name, b.name)); Mod.Log.Info("Adults in the game: " + string.Join(", ", people.Select(h => $"{h.name} ({h.m_Gender})")));
+            people.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
             var man = people.FirstOrDefault(h => h.m_Gender == GenderMask.Male) ?? people.FirstOrDefault(); if (man == null) return null;
             var d = PrefabBase.Create<StaticObjectPrefab>(Fleet.Prefix + "Driver01"); d.m_Meshes = man.m_Meshes.Select(x => new ObjectMeshInfo { m_Mesh = x.m_Mesh, m_Position = x.m_Position, m_Rotation = x.m_Rotation, m_RequireState = x.m_RequireState }).ToArray();
             d.AddComponent<AtTheWheel>();
@@ -182,26 +187,6 @@ namespace Biyahe
             }
         }
         public static void Forget() { var manager = GameManager.instance?.localizationManager; if (manager != null) foreach (var t in texts) manager.RemoveSource(t.Key, t.Value); texts.Clear(); }
-
-        /// <summary>Writes down how the stock vehicle is put together, for tuning ours.</summary>
-        private static void Describe(CarPrefab c)
-        {
-            Mod.Log.Info($"{c.name}: {JsonUtility.ToJson(c)}");
-            foreach (var x in c.components)
-            {
-                var text = $"  {x.GetType().Name}: {JsonUtility.ToJson(x)}";
-                if (x is ActivityLocation a && a.m_Locations != null) text = "  ActivityLocation: " + string.Join("; ", a.m_Locations.Select(l => $"{l.m_Activity?.name} at {l.m_Position} turned {((Quaternion)l.m_Rotation).eulerAngles}"));
-                if (x is EffectSource f && f.m_Effects != null) text = "  EffectSource: " + string.Join("; ", f.m_Effects.Select(e => $"{e.m_Effect?.name} at {e.m_PositionOffset} turned {((Quaternion)e.m_Rotation).eulerAngles} scale {e.m_Scale} strength {e.m_Intensity} mesh {e.m_ParentMesh}"));
-                Mod.Log.Info(text);
-            }
-            foreach (var m in c.m_Meshes)
-                if (m.m_Mesh is RenderPrefab r)
-                {
-                    Mod.Log.Info($"  mesh {r.name} at {m.m_Position}, {r.bounds.min} to {r.bounds.max}, parts: {string.Join(", ", r.components.Select(x => x.GetType().Name))}");
-                    if (r.TryGet<ProceduralAnimationProperties>(out var p) && p.m_Bones != null) Mod.Log.Info("    bones: " + string.Join("; ", p.m_Bones.Select(b => $"{b.name} {b.m_Type} in {b.parentId} at {b.position} turned {b.rotation.eulerAngles}")));
-                    if (r.TryGet<EmissiveProperties>(out var e) && e.hasMultiLights) Mod.Log.Info("    lamps: " + string.Join("; ", e.m_MultiLights.Select(l => $"{l.purpose} {l.intensity}/{l.luminance} {l.color}")));
-                }
-        }
     }
 
     /// <summary>What a figure needs to be drawn as a dressed, seated person.</summary>

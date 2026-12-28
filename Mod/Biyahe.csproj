@@ -3,7 +3,8 @@
   <PropertyGroup>
     <AssemblyName>Biyahe</AssemblyName>
     <RootNamespace>Biyahe</RootNamespace>
-    <Version>0.7.1</Version>
+    <Version>0.7.2-beta</Version>
+    <AssemblyVersion>0.7.2.0</AssemblyVersion>
     <TargetFramework>net48</TargetFramework>
     <LangVersion>9.0</LangVersion>
     <OutputType>Library</OutputType>
@@ -16,9 +17,9 @@
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
-    <GameReference Include="mscorlib;System;System.Core;netstandard;Game;Colossal.Core;Colossal.Logging;Colossal.IO.AssetDatabase;Unity.Collections;Unity.Entities;Unity.Mathematics;Unity.Burst;Colossal.Mathematics;Colossal.Localization;UnityEngine.CoreModule;UnityEngine.JSONSerializeModule" />
+    <GameReference Include="mscorlib;System;System.Core;netstandard;Game;Colossal.Core;Colossal.Logging;Colossal.IO.AssetDatabase;Unity.Collections;Unity.Entities;Unity.Mathematics;Unity.Burst;Colossal.Mathematics;Colossal.Localization;UnityEngine.CoreModule;Colossal.UI;cohtml.Net" />
     <Reference Include="@(GameReference)"><HintPath>$(ManagedPath)\%(Identity).dll</HintPath><Private>false</Private></Reference>
     <Compile Remove="Tests\**;bin\**;obj\**" />
-    <None Include="layouts\*.wedefault.xml;fonts\*.ttf" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="layouts\*.wedefault.xml;fonts\*.ttf;fonts\*.txt;icons\*.png;LICENSE" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

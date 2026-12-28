@@ -1,5 +1,5 @@
 """Preview pictures.  python render.py OUT.jpg MODEL,MODEL.. TURN [night] [lod=N] [size=WxH] [cam=x,y,z,tx,ty,tz,lens]
-[line=NAME]: as with Write Everywhere and a line of that name, drawn from the real layout files (letters sized by the mod's own rule)."""
+[icon]: on nothing, as PNG, for the vehicle picker. [line=NAME]: as with Write Everywhere and a line of that name, drawn from the real layout files (letters sized by the mod's own rule)."""
 import sys, math, bpy, numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image
@@ -57,4 +57,4 @@ else:                                                                           
     for p, cc in ((.49, (.16, .15, .15, 1)), (.53, (.34, .32, .30, 1)), (.60, (.85, .87, .90, 1)), (.72, (.62, .76, .95, 1))): x = e.new(p); x.color = cc
 L = bpy.data.objects.new("s", bpy.data.lights.new("s", "SUN")); L.data.energy = .06 if night else 3.2; L.data.angle = .02; L.rotation_euler = (.75, .2, -.5); bpy.context.collection.objects.link(L)
 cam = [float(v) for v in arg.get("cam", "0,-13,2.6,0,0,1.1,42").split(",")]; K = bpy.data.objects.new("c", bpy.data.cameras.new("c")); bpy.context.collection.objects.link(K); K.location = cam[:3]; K.rotation_euler = (Vector(cam[3:6]) - K.location).to_track_quat("-Z", "Y").to_euler(); K.data.lens = cam[6]; S.camera = K
-S.render.engine = "CYCLES"; S.cycles.samples = int(arg.get("spp", 32)); S.cycles.use_denoising = True; S.cycles.device = "CPU"; S.view_settings.view_transform = "AgX" if night else "Standard"; S.render.resolution_x, S.render.resolution_y = map(int, arg.get("size", "1500x800").split("x")); S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 90; S.render.filepath = sys.argv[1]; bpy.ops.render.render(write_still=True)
+S.render.engine = "CYCLES"; S.cycles.samples = int(arg.get("spp", 32)); S.cycles.use_denoising = True; S.cycles.device = "CPU"; S.view_settings.view_transform = "AgX" if night else "Standard"; S.render.resolution_x, S.render.resolution_y = map(int, arg.get("size", "1500x800").split("x")); S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 90; icon = "icon" in sys.argv; G.hide_render = icon; S.render.film_transparent = icon; S.render.image_settings.file_format = "PNG" if icon else "JPEG"; S.render.image_settings.color_mode = "RGBA" if icon else "RGB"; S.render.filepath = sys.argv[1]; bpy.ops.render.render(write_still=True)

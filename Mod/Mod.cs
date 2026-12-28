@@ -5,6 +5,7 @@ using System.Reflection;
 using Colossal.Core;
 using Colossal.IO.AssetDatabase;
 using Colossal.Logging;
+using Colossal.UI;
 using Game;
 using Game.Modding;
 using Game.SceneFlow;
@@ -19,11 +20,22 @@ namespace Biyahe
     public class Mod : IMod
     {
         public static readonly ILog Log = LogManager.GetLogger("Biyahe").SetShowsErrorsInUI(false);
+        /// <summary>Where the game's menus find our pictures, or null.</summary>
+        public static string Icons;
         private bool done;
 
         public void OnLoad(UpdateSystem updateSystem)
         {
             Log.Info($"Biyahe {typeof(Mod).Assembly.GetName().Version} loading");
+            try
+            {
+                if (GameManager.instance.modManager.TryGetExecutableAsset(this, out var self))
+                {
+                    var icons = Path.Combine(Path.GetDirectoryName(self.path), "icons");
+                    if (Directory.Exists(icons)) { UIManager.defaultUISystem.AddHostLocation("biyahe", icons, false); Icons = "coui://biyahe/"; }
+                }
+            }
+            catch (Exception e) { Log.Warn(e, "No pictures for the vehicle picker"); }
             // New vehicles have to be there before the game sets up new prefabs in the same step.
             updateSystem.UpdateBefore<VehicleSystem, Game.Prefabs.PrefabInitializeSystem>(SystemUpdatePhase.PrefabUpdate);
             updateSystem.UpdateAt<SeatSystem>(SystemUpdatePhase.GameSimulation);
@@ -64,6 +76,7 @@ namespace Biyahe
         public void OnDispose()
         {
             VehicleSystem.Forget();
+            if (Icons != null) { UIManager.defaultUISystem.RemoveHostLocation("biyahe"); Icons = null; }
             GameManager.instance.onGameLoadingComplete -= Lettering.Load;
             if (AssetDatabase<ParadoxMods>.instance.dataSource is ParadoxModsDataSource mods) mods.onAfterActivePlaysetOrModStatusChanged -= TryConnect;
         }

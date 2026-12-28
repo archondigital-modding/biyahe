@@ -31,21 +31,21 @@
   </children>
   <children>
     <self itemName="Board, upper band">
-      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.4100" y="1.8278" z="1.5433" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.4240" y="0.1244" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.5300" y="1.8278" z="1.5433" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.4240" y="0.1244" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
       <whiteMesh />
       <defaultStyle><color>FACE18FF</color><emissiveColor>FACE18FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
     </self>
   </children>
   <children>
     <self itemName="Board, lower band">
-      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.4100" y="1.7273" z="1.5586" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.4240" y="0.0766" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.5300" y="1.7273" z="1.5586" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.4240" y="0.0766" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
       <whiteMesh />
       <defaultStyle><color>FACE18FF</color><emissiveColor>FACE18FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
     </self>
   </children>
   <children>
     <self itemName="Board text">
-      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.4100" y="1.7895" z="1.5521" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.1034" y="0.1344" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.5300" y="1.7895" z="1.5521" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.1034" y="0.1344" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
       <textMesh fontName="BoardLetters" maxWidthMeters="0.385"><text formulae="&amp;Biyahe.RouteText;Board">ROUTE</text></textMesh>
       <defaultStyle><color>161414FF</color><emissiveColor>161414FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
     </self>

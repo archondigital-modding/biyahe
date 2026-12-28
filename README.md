@@ -7,7 +7,8 @@ Manila jeepneys and tricycles as working public transport for Cities: Skylines I
 ![The driver's side](docs/game/jeepney-side.jpg)
 ![Inside: two long benches, face to face](docs/game/benches.jpg)
 ![A tricycle in the game](docs/game/tricycle.jpg)
-*In the game, with another route on its signs, see [Change the route](#change-the-route). The street behind is [Eskinita](https://github.com/archondigital-modding/eskinita).*
+![At night, outside a settlement](docs/game/night.jpg)
+*In the game. The jeepneys here show another route on their signs, see [Change the route](#change-the-route). The settlement is [Eskinita](https://github.com/archondigital-modding/eskinita).*
 
 ![The five jeepneys](docs/jeepneys-front.jpg)
 ![Three tricycles](docs/tricycles.jpg)
@@ -16,7 +17,7 @@ Manila jeepneys and tricycles as working public transport for Cities: Skylines I
 
 *Rendered in Blender.*
 
-**Early test version**, made for game version 1.7.0. Seen working in the game: depots send them out, jeepneys run bus lines and pick people up at the back step, tricycles answer taxi calls, wheels roll and steer, and lights work at night. Vehicles, seated passengers and changed routes survive saving and loading.
+**Early test version**, made for game version 1.7.0. Seen working in the game: depots send them out, jeepneys run bus lines and pick people up at the back step, tricycles answer taxi calls, wheels roll and steer, and lights work at night. Vehicles, number plates, seated passengers and changed routes survive saving and loading.
 
 ## What it does
 
@@ -32,7 +33,7 @@ Manila jeepneys and tricycles as working public transport for Cities: Skylines I
 - **People you can see.** The game hides everyone who boards a bus or taxi. Here they sit inside: on the jeepney's two long benches, facing each other with their backs to the windows, and there is a driver at the wheel. They are the game's own citizens.
 - **No helmets.** Not on jeepneys, and not on tricycles either.
 - **Every vehicle has its own number plate**, picked at random: 40 for jeepneys, 24 for tricycles. Black on yellow, as on public vehicles in the Philippines, in the style of the 2000 series. All numbers are made up.
-- **Three body colours each**, picked by the game.
+- **Three body colours each**, picked by the game, and a picture of each vehicle in the game's vehicle picker.
 
 ## The vehicles
 
@@ -77,7 +78,11 @@ The mod puts its two sign fonts into your city by itself, and they are saved wit
 - **Faster Startup** opens a city before all mods have loaded. The signs change once Write Everywhere is in.
 - A save remembers the vehicles in it. Try it on a copy of your city first, and keep the mod installed for cities that use it.
 
-## Install for testing
+## Install
+
+For players, one subscribe on Paradox Mods brings everything. The page is being prepared; the link will be here once it is public.
+
+### Build it yourself
 
 1. Close the game. Build the import helper and the mod:
    ```
@@ -86,6 +91,8 @@ The mod puts its two sign fonts into your city by itself, and they are saved wit
    ```
 2. **Models, once.** In `ImportHelper/ImportMod.cs`, set `Root` to your `Assets` folder before building. Copy `BiyaheImport.dll` to `Mods/BiyaheImport/` in the game's user folder and start the game. It opens the editor, imports everything in about five minutes and closes the game. Then take the helper out again.
 3. **The mod.** Copy everything in `Mod/bin/Release/` to `Mods/Biyahe/` and start the game. `Logs/Biyahe.log` lists the vehicles as they are ready.
+
+To put both into one folder, the way players get it: `python tools/pack.py Mod/bin/Release <user folder>/ImportedData Biyahe`. Uploading is in `tools/publish.ps1`.
 
 Importing by hand in the asset editor is not enough: the helper also squares up the wheels and gives every lamp its job.
 
@@ -98,6 +105,7 @@ python AssetKit/build_kit.py Assets          # the vehicles, three detail levels
 python AssetKit/build_plates.py Assets       # the number plates
 python AssetKit/build_signs.py Mod/layouts   # the changeable signs for Write Everywhere
 python AssetKit/render.py out.jpg BYHJeepney01,BYHTricycle01 20
+python AssetKit/render.py out.png BYHJeepney01 32 icon size=512x512   # the pictures in Mod/icons
 ```
 
 | To change | Edit |
@@ -108,6 +116,10 @@ python AssetKit/render.py out.jpg BYHJeepney01,BYHTricycle01 20
 | Where people sit | `Mod/Seats.cs` |
 
 Do not rename the vehicles: Write Everywhere and your saves find them by name.
+
+## Security
+
+The mod does not go online, writes no files and uses no outside packages. What it can and cannot do, and how to report a problem, is in [SECURITY.md](SECURITY.md).
 
 ## AI disclosure
 

@@ -45,7 +45,7 @@ namespace Biyahe
         [Preserve]
         protected override void OnUpdate()
         {
-            if (ours.Count == 0 && !Learn()) return;
+            if (ours.Count < Fleet.All.Length && !Learn()) return;
             var todo = barrier.CreateCommandBuffer(); bool again = version != Version; version = Version;
             // Someone who has got off and walks again is no longer on a seat.
             if (!walking.IsEmptyIgnoreFilter)
@@ -66,6 +66,7 @@ namespace Biyahe
         private bool Learn()
         {
             var prefabs = World.GetExistingSystemManaged<PrefabSystem>();
+            // Vehicles can turn up one by one while the game is still loading models.
             foreach (var m in Fleet.All) if (prefabs.TryGetPrefab(new PrefabID(nameof(CarPrefab), m.Name), out var p)) ours[prefabs.GetEntity(p)] = m.Tricycle;
             return ours.Count > 0;
         }

@@ -47,7 +47,7 @@ def layout(i):
     for name, s, r in (("Route, kerb side", 1, 90), ("Route, driver's side", -1, 270)): o += node(name, (s * (W + .010), zc, -yc), (0, r, 0), (w, h), YELLOW, "Side", "RouteLetters", BLACK, .118, 1.60)
     lean = -math.degrees(math.atan2(.10, .655)); wy = lambda z: 1.60 - .10 * (z - 1.345) / .655          # the glass leans back
     zb = (1.690 + 1.889) / 2; top, low, lines = BOARDS[i]; ink = lines[0][1]; split = .199 * (BAND - .5)      # the board behind the glass: two bands of paint, tall letters
-    at = lambda z, d: (.41, z, wy(z) + d); band = lambda name, lo, hi, c, d: plate(name, at((lo + hi) / 2, d), (lean, 0, 0), (.424, hi - lo), c)
+    at = lambda z, d: (.53, z, wy(z) + d); band = lambda name, lo, hi, c, d: plate(name, at((lo + hi) / 2, d), (lean, 0, 0), (.424, hi - lo), c)
     o += band("Board, upper band", zb - split, zb + .1005, hexed(top), .0170) + band("Board, lower band", zb - .1005, zb - split, hexed(low), .0170)
     o += letters("Board text", at(zb, .0200), (lean, 0, 0), "Board", "BoardLetters", hexed(ink), .130, .385, 1.3)
     if i in STRIP: zs = (1.36 + 1.418) / 2; o += node("Route under the windscreen", (.47, zs, wy(zs) + .013), (lean, 0, 0), (.785, .062), YELLOW, "Side", "RouteLetters", BLACK, .037, .74)
