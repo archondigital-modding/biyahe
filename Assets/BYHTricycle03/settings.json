@@ -1,0 +1,10 @@
+{
+  "useProceduralAnimation": true,
+  "sharedAssets": {
+    "*{Model}/_BaseColorMap": "../BYHAtlas/BYHAtlas_BaseColor.png",
+    "*{Model}/_NormalMap": "../BYHAtlas/BYHAtlas_Normal.png",
+    "*{Model}/_MaskMap": "../BYHAtlas/BYHAtlas_MaskMap.png",
+    "*{Model}/_ControlMask": "../BYHAtlas/BYHAtlas_ControlMask.png",
+    "*{Model}/_Emissive0": "../BYHAtlas/BYHAtlas_Emissive0.png"
+  }
+}

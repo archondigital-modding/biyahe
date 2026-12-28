@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by AssetKit/build_signs.py: change it there. -->
+<WELayout>
+  <children>
+    <self itemName="Route, kerb side">
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="1.0000" y="1.1800" z="-1.8700" /><offsetRotation x="0.0000" y="90.0000" z="0.0000" /><scale x="1.7450" y="0.1950" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <whiteMesh />
+      <defaultStyle><color>F6C818FF</color><emissiveColor>F6C818FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+    </self>
+    <children>
+      <self itemName="Route, kerb side text">
+        <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.0000" y="0.0000" z="0.0030" /><offsetRotation x="0.0000" y="0.0000" z="0.0000" /><scale x="0.1207" y="0.1207" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+        <textMesh fontName="RouteLetters" maxWidthMeters="1.6"><text formulae="&amp;Biyahe.RouteText;Side">ROUTE</text></textMesh>
+        <defaultStyle><color>161412FF</color><emissiveColor>161412FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+      </self>
+    </children>
+  </children>
+  <children>
+    <self itemName="Route, driver's side">
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="-1.0000" y="1.1800" z="-1.8700" /><offsetRotation x="0.0000" y="270.0000" z="0.0000" /><scale x="1.7450" y="0.1950" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <whiteMesh />
+      <defaultStyle><color>F6C818FF</color><emissiveColor>F6C818FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+    </self>
+    <children>
+      <self itemName="Route, driver's side text">
+        <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.0000" y="0.0000" z="0.0030" /><offsetRotation x="0.0000" y="0.0000" z="0.0000" /><scale x="0.1207" y="0.1207" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+        <textMesh fontName="RouteLetters" maxWidthMeters="1.6"><text formulae="&amp;Biyahe.RouteText;Side">ROUTE</text></textMesh>
+        <defaultStyle><color>161412FF</color><emissiveColor>161412FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+      </self>
+    </children>
+  </children>
+  <children>
+    <self itemName="Board, upper band">
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.4100" y="1.8278" z="1.5433" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.4240" y="0.1244" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <whiteMesh />
+      <defaultStyle><color>161414FF</color><emissiveColor>161414FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+    </self>
+  </children>
+  <children>
+    <self itemName="Board, lower band">
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.4100" y="1.7273" z="1.5586" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.4240" y="0.0766" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <whiteMesh />
+      <defaultStyle><color>161414FF</color><emissiveColor>161414FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+    </self>
+  </children>
+  <children>
+    <self itemName="Board text">
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.4100" y="1.7895" z="1.5521" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.1034" y="0.1344" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <textMesh fontName="BoardLetters" maxWidthMeters="0.385"><text formulae="&amp;Biyahe.RouteText;Board">ROUTE</text></textMesh>
+      <defaultStyle><color>FCE21AFF</color><emissiveColor>FCE21AFF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+    </self>
+  </children>
+  <children>
+    <self itemName="Route under the windscreen">
+      <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.4700" y="1.3890" z="1.6063" /><offsetRotation x="-8.6804" y="0.0000" z="0.0000" /><scale x="0.7850" y="0.0620" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+      <whiteMesh />
+      <defaultStyle><color>F6C818FF</color><emissiveColor>F6C818FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+    </self>
+    <children>
+      <self itemName="Route under the windscreen text">
+        <transform useFormulaeToCheckIfDraw="true"><offsetPosition x="0.0000" y="0.0000" z="0.0030" /><offsetRotation x="0.0000" y="0.0000" z="0.0000" /><scale x="0.0378" y="0.0378" z="1.0000" /><mustDraw formulae="&amp;Biyahe.RouteText;Shown">0</mustDraw></transform>
+        <textMesh fontName="RouteLetters" maxWidthMeters="0.74"><text formulae="&amp;Biyahe.RouteText;Side">ROUTE</text></textMesh>
+        <defaultStyle><color>161412FF</color><emissiveColor>161412FF</emissiveColor><metallic>0</metallic><smoothness>0.35</smoothness><emissiveIntensity>0</emissiveIntensity><emissiveExposureWeight>0</emissiveExposureWeight></defaultStyle>
+      </self>
+    </children>
+  </children>
+</WELayout>

@@ -1,0 +1,335 @@
+{
+ "BYHJeepney01": {
+  "size_m": [
+   2.46,
+   6.93,
+   2.27
+  ],
+  "wheels": {
+   "WheelFL": {
+    "pivot": [
+     0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBL": {
+    "pivot": [
+     0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   },
+   "WheelFR": {
+    "pivot": [
+     -0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBR": {
+    "pivot": [
+     -0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   }
+  }
+ },
+ "BYHJeepney02": {
+  "size_m": [
+   2.46,
+   6.93,
+   2.27
+  ],
+  "wheels": {
+   "WheelFL": {
+    "pivot": [
+     0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBL": {
+    "pivot": [
+     0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   },
+   "WheelFR": {
+    "pivot": [
+     -0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBR": {
+    "pivot": [
+     -0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   }
+  }
+ },
+ "BYHJeepney03": {
+  "size_m": [
+   2.46,
+   6.93,
+   2.37
+  ],
+  "wheels": {
+   "WheelFL": {
+    "pivot": [
+     0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBL": {
+    "pivot": [
+     0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   },
+   "WheelFR": {
+    "pivot": [
+     -0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBR": {
+    "pivot": [
+     -0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   }
+  }
+ },
+ "BYHJeepney04": {
+  "size_m": [
+   2.46,
+   6.93,
+   2.37
+  ],
+  "wheels": {
+   "WheelFL": {
+    "pivot": [
+     0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBL": {
+    "pivot": [
+     0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   },
+   "WheelFR": {
+    "pivot": [
+     -0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBR": {
+    "pivot": [
+     -0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   }
+  }
+ },
+ "BYHJeepney05": {
+  "size_m": [
+   2.46,
+   6.93,
+   2.27
+  ],
+  "wheels": {
+   "WheelFL": {
+    "pivot": [
+     0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBL": {
+    "pivot": [
+     0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   },
+   "WheelFR": {
+    "pivot": [
+     -0.8,
+     -2.42,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": true
+   },
+   "WheelBR": {
+    "pivot": [
+     -0.8,
+     1.62,
+     0.39
+    ],
+    "radius": 0.39,
+    "steer": false
+   }
+  }
+ },
+ "BYHTricycle01": {
+  "size_m": [
+   1.7,
+   2.1,
+   1.8
+  ],
+  "wheels": {
+   "WheelF": {
+    "pivot": [
+     0.47,
+     -0.86,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": true
+   },
+   "WheelB": {
+    "pivot": [
+     0.47,
+     0.42,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": false
+   },
+   "WheelS": {
+    "pivot": [
+     -0.74,
+     0.3,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": false
+   }
+  }
+ },
+ "BYHTricycle02": {
+  "size_m": [
+   1.7,
+   2.1,
+   1.8
+  ],
+  "wheels": {
+   "WheelF": {
+    "pivot": [
+     0.47,
+     -0.86,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": true
+   },
+   "WheelB": {
+    "pivot": [
+     0.47,
+     0.42,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": false
+   },
+   "WheelS": {
+    "pivot": [
+     -0.74,
+     0.3,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": false
+   }
+  }
+ },
+ "BYHTricycle03": {
+  "size_m": [
+   1.7,
+   2.1,
+   2.0
+  ],
+  "wheels": {
+   "WheelF": {
+    "pivot": [
+     0.47,
+     -0.86,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": true
+   },
+   "WheelB": {
+    "pivot": [
+     0.47,
+     0.42,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": false
+   },
+   "WheelS": {
+    "pivot": [
+     -0.74,
+     0.3,
+     0.3
+    ],
+    "radius": 0.3,
+    "steer": false
+   }
+  }
+ }
+}

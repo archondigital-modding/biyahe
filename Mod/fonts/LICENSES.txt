@@ -1,0 +1,2 @@
+BoardLetters.ttf is Londrina Solid Black, RouteLetters.ttf is Bangers. Both are unchanged and from Google Fonts.
+SIL Open Font License 1.1: londrinasolid-OFL.txt and bangers-OFL.txt

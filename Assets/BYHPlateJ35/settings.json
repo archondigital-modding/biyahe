@@ -1,0 +1,7 @@
+{
+  "sharedAssets": {
+    "*{Model}/_BaseColorMap": "../BYHPlateSheet/BYHPlateSheet_BaseColor.png",
+    "*{Model}/_NormalMap": "../BYHPlateSheet/BYHPlateSheet_Normal.png",
+    "*{Model}/_MaskMap": "../BYHPlateSheet/BYHPlateSheet_MaskMap.png"
+  }
+}

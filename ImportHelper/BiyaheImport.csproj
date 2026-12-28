@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build: dotnet build -c Release. Set ManagedPath if the game is somewhere else. -->
+  <PropertyGroup>
+    <AssemblyName>BiyaheImport</AssemblyName>
+    <RootNamespace>Biyahe.Import</RootNamespace>
+    <Version>0.1.0</Version>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <OutputType>Library</OutputType>
+    <ManagedPath Condition="'$(ManagedPath)' == ''">X:\SteamLibrary\steamapps\common\Cities Skylines II\Cities2_Data\Managed</ManagedPath>
+    <FrameworkPathOverride>$(ManagedPath)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <NoStdLib>true</NoStdLib>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <GameReference Include="mscorlib;System;System.Core;netstandard;Game;Colossal.Core;Colossal.Logging;Colossal.IO.AssetDatabase;Unity.Collections;Unity.Entities;Unity.Mathematics;UnityEngine.CoreModule;Colossal.AssetPipeline;Colossal.Mathematics;Unity.Burst" />
+    <Reference Include="@(GameReference)"><HintPath>$(ManagedPath)\%(Identity).dll</HintPath><Private>false</Private></Reference>
+    <Compile Remove="bin\**;obj\**" />
+    <Compile Include="..\Mod\Fleet.cs" />
+  </ItemGroup>
+</Project>
